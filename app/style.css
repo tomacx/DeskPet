@@ -1,0 +1,112 @@
+:root{color-scheme:dark;--bg:#191519;--card:#261f26;--line:#42343f;--ink:#fff4e9;--muted:#c9b5bf;--accent:#ffbd89;--mint:#c2e5c3;font:14px/1.55 "PingFang SC","Microsoft YaHei UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink)}
+button,input{font:inherit}
+button{background:#322732;color:var(--ink);border:1px solid #564253;border-radius:9px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+button:hover{background:#463442}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+p{color:var(--muted);margin:6px 0 12px}
+h1,h2{margin:0;line-height:1.2}
+h2{font-size:17px;margin-bottom:12px}
+#panel{max-width:950px;margin:auto;padding:27px 33px}
+.hero{padding:0 0 18px;border-bottom:1px solid var(--line)}
+.hero h1{font-weight:760;font-size:38px;letter-spacing:-1px;margin-top:10px}
+.hero p{margin:6px 0 0}
+.identity{display:flex;align-items:center;gap:8px;letter-spacing:1px;color:var(--accent);font-weight:700}
+.identity img{width:30px;height:30px;object-fit:contain;border-radius:7px}
+nav{display:flex;gap:5px;margin:14px 0}
+nav button{background:transparent;border-color:transparent;color:var(--muted)}
+nav button[aria-pressed=true]{background:#4c3440;border-color:#75505e;color:#ffe3cf}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:12px}
+article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px}
+.switches{display:grid;gap:6px;margin:8px 0}
+.switches button{display:flex;justify-content:space-between;align-items:center;gap:9px;text-align:left;width:100%;background:transparent;border-color:transparent;padding:5px}
+.switches button:hover{background:#362c36}
+.switches i{position:relative;display:block;width:31px;height:18px;border-radius:99px;background:#62515e;flex:none}
+.switches i::after{content:"";background:#e6d7de;position:absolute;border-radius:99px;width:12px;height:12px;top:3px;left:3px;transition:transform .16s}
+.switches [aria-checked=true] i{background:var(--accent)}
+.switches [aria-checked=true] i::after{background:#412720;transform:translateX(13px)}
+.buttons{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.offset{margin-top:8px}
+.offset button{padding:4px 8px;color:var(--muted)}
+.article-top{display:flex;align-items:start;justify-content:space-between;gap:10px}
+#events{padding:0;list-style:none;margin:0 0 11px}
+#events li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:7px 0;color:var(--muted)}
+#events li:first-child{border-top:0}
+#events li span{min-width:0;overflow-wrap:anywhere}
+#events time{flex:none}
+#events .approval{color:var(--accent)}
+#events .done{color:var(--mint)}
+#feedback{padding:8px 12px;background:#3f2e3a;border-radius:9px;color:var(--accent)}
+#listener{margin:0 0 10px}
+.connection h2{margin-bottom:3px}
+.appearance{display:flex;gap:20px;align-items:center}
+.preview{width:112px;height:112px;object-fit:contain;background:#332633;border-radius:23px}
+.primary{background:var(--accent);border-color:var(--accent);color:#3d2422;font-weight:700}
+.primary:hover{background:#ffd0ad}
+.key{margin-top:7px}
+input{background:#1b161b;border:1px solid #685264;border-radius:9px;color:var(--ink);padding:7px 10px;min-width:200px}
+code{color:#ffcfab;overflow-wrap:anywhere}
+#bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100vh;padding:8px;background:transparent;user-select:none}
+#petStage{position:relative;width:208px;height:117px;flex:none;display:grid;place-items:center;cursor:grab}
+#petButton{position:relative;display:grid;place-items:center;width:170px;height:100%;padding:0;border:0;border-radius:24px;background:none;cursor:inherit}
+#petButton .pet-flat{width:170px;height:111px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 3px #25141c60);animation:breathe 3.6s ease-in-out infinite;transform-origin:50% 80%}
+#panel img[data-avatar]{object-fit:contain}
+#bubble,#songBubble{position:relative;max-width:100%;margin-bottom:7px;overflow-wrap:anywhere;color:#392a34}
+#bubble{padding:5px 12px;border:1px solid #a9cbb2;border-radius:11px;background:#e2f4e3;font-size:12px;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#bubble.approval{background:#ffdfbd;border-color:#ecb481;color:#522927}
+#songBubble{display:flex;align-items:baseline;gap:8px;max-width:348px;padding:8px 15px;border:2px solid #674254;border-radius:19px;background:#fff1e6;box-shadow:0 3px 7px #21162145;font-weight:750;font-size:17px;line-height:1.34;text-align:center}
+#songBubble::after{content:"";width:10px;height:10px;position:absolute;left:50%;bottom:-7px;transform:translateX(-50%) rotate(45deg);background:#fff1e6;border-right:2px solid #674254;border-bottom:2px solid #674254}
+#barLine{max-height:92px;overflow:hidden;white-space:pre-line}
+.music-mark{flex:none;color:#b65668}
+.notes{display:none;position:absolute;inset:0;pointer-events:none}
+.notes span{position:absolute;top:31px;left:21px;color:#ffdeaa;font-size:22px;font-weight:900;text-shadow:0 1px 2px #4c253e,0 0 2px #4c253e;animation:float-note 1.8s ease-out infinite}
+.notes span+span{left:auto;right:20px;top:23px;color:#ffc3d7;animation-delay:.75s}
+.singing .notes{display:block}
+.singing #petButton .pet-flat{animation:sing .8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes sing{0%,100%{transform:rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes float-note{0%{transform:translateY(7px);opacity:0}25%{opacity:1}100%{transform:translateY(-19px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#petStage:active{cursor:grabbing}
+.app-actions{margin-top:12px}
+#uninstall{color:var(--muted)}
+
+#petStage{width:208px;height:119px;touch-action:none}
+#petButton .pet-flat{height:107px;width:155px;transform-origin:50% 86%}
+.pet-effects{position:absolute;inset:0;pointer-events:none;z-index:1}
+.cue-mark,.motion-mark{position:absolute;top:7px;right:29px;color:#fff;font-weight:900;text-align:center}
+.cue-mark{display:none;width:25px;height:25px;border:2px solid #682b42;border-radius:50%;font-size:17px;line-height:21px;background:#ee8868}
+.motion-mark{display:none;color:#ffe9b0;font-size:23px;text-shadow:0 1px 3px #352640}
+#petStage[data-motion="lifted"] #petButton .pet-flat{animation:lift-sway .72s ease-in-out infinite alternate}
+#petStage[data-motion="moving-left"] #petButton .pet-flat{animation:travel .34s ease-in-out infinite alternate;--lean:-14deg}
+#petStage[data-motion="moving-right"] #petButton .pet-flat{animation:travel .34s ease-in-out infinite alternate;--lean:14deg}
+#petStage[data-motion^="moving"] .motion-mark,#petStage[data-motion="lifted"] .motion-mark{display:block;animation:float-note .95s ease-out infinite}
+#petStage[data-motion="landing"] #petButton .pet-flat{animation:land .36s ease-out both}
+#petStage[data-motion="approval"] #petButton .pet-flat{animation:attention .5s ease-out 2}
+#petStage[data-motion="approval"] .cue-mark,#petStage[data-motion="celebrate"] .cue-mark{display:block;animation:cue-pop .38s ease-out both}
+#petStage[data-motion="celebrate"] .cue-mark{background:#407263;border-color:#244c4c}
+#petStage[data-motion="celebrate"] #petButton .pet-flat{animation:celebrate .65s ease-out 2}
+@keyframes lift-sway{from{transform:translateY(-11px) rotate(-6deg) scale(.96,1.04)}to{transform:translateY(-13px) rotate(6deg) scale(.96,1.04)}}
+@keyframes travel{from{transform:translateY(-11px) rotate(var(--lean)) scale(.97,1.03)}to{transform:translateY(-14px) rotate(var(--lean)) scale(1,1.03)}}
+@keyframes land{0%{transform:translateY(-12px)}42%{transform:translateY(1px) scale(1.1,.88)}73%{transform:translateY(-4px) scale(.98,1.02)}100%{transform:none}}
+@keyframes attention{0%,100%{transform:none}30%{transform:translateY(-8px) rotate(-6deg)}64%{transform:rotate(6deg)}}
+@keyframes celebrate{0%,100%{transform:none}45%{transform:translateY(-8px) rotate(6deg)}}
+@keyframes cue-pop{from{transform:scale(.55);opacity:0}to{transform:scale(1);opacity:1}}
+
+.pet-mic,.pet-bell{display:none;position:absolute;width:37px;height:37px;background-size:contain;background-repeat:no-repeat;background-position:center}
+.pet-mic{left:46%;top:54%;background-image:url('mic-prop.png')}
+.pet-bell{right:17px;top:5px;background-image:url('bell-prop.png')}
+#petStage.singing .pet-mic{display:block;animation:mic-bob .64s ease-in-out infinite}
+#petStage[data-motion="approval"] .pet-bell,#petStage[data-motion="celebrate"] .pet-bell{display:block;animation:bell-ring .35s ease-in-out 4 alternate}
+#petStage .cue-mark{right:5px;top:38px}
+@keyframes mic-bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes bell-ring{from{transform:rotate(-18deg)}to{transform:rotate(15deg)}}
+
+#songBubble.track-title{font-size:15px;color:#70485a}
+
+#petButton:focus-visible{outline:none}
+#petButton:focus-visible .pet-flat{filter:drop-shadow(0 2px 3px #25141c60) drop-shadow(0 0 2px #a1a8ca)}

@@ -1,0 +1,56 @@
+{
+  "name": "deskpet",
+  "version": "1.0.0",
+  "description": "桌面任务提醒和同步歌词",
+  "author": "DeskPet",
+  "main": "app/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node scripts/check.cjs",
+    "prepare:mac": "node scripts/media-mac.cjs",
+    "build:mac": "npm run prepare:mac && electron-builder --mac dmg",
+    "build:win": "electron-builder --win nsis",
+    "build:win:zip": "electron-builder --win zip --x64 -c.win.signAndEditExecutable=false"
+  },
+  "build": {
+    "appId": "local.deskpet.desktop",
+    "productName": "DeskPet",
+    "files": [
+      "app/**/*",
+      "package.json",
+      "LICENSE"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "extraResources": [
+        {
+          "from": "native/mac",
+          "to": "mac"
+        }
+      ]
+    },
+    "win": {
+      "target": "nsis",
+      "extraResources": [
+        {
+          "from": "native/windows.ps1",
+          "to": "windows.ps1"
+        }
+      ]
+    },
+    "icon": "app/pet.png",
+    "afterPack": "scripts/verify-package.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tomacx/DeskPet.git"
+  }
+}

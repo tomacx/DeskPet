@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'">
+<title>DeskPet</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="lyrics-clock.js"></script>
+<script defer src="pet-motion.js"></script>
+<script defer src="renderer.js"></script>
+</head>
+<body>
+<main id="bar" hidden>
+  <aside id="bubble" role="status" hidden></aside>
+  <div id="songBubble" hidden>
+    <span class="music-mark" aria-hidden="true">♪</span>
+    <span id="barLine"></span>
+  </div>
+  <div id="petStage">
+    <div class="pet-effects" aria-hidden="true"><span class="pet-mic"></span><span class="pet-bell"></span><span class="motion-mark">✦</span><span class="cue-mark"></span><div class="notes"><span>♪</span><span>♫</span></div></div>
+    <button id="petButton" data-action="open" aria-label="打开 DeskPet 设置" title="打开设置"><img class="pet-flat" data-avatar src="default-pet.png" alt="" draggable="false">
+    </button>
+  </div>
+</main>
+<main id="panel" hidden>
+  <header class="hero">
+    <div class="identity"><img data-avatar src="default-pet.png" alt=""><span>DeskPet</span></div>
+    <h1>桌面小伙伴</h1>
+    <p>任务提醒、桌面歌词和你的小桌宠。</p>
+  </header>
+  <nav aria-label="设置分类">
+    <button data-tab="overview" aria-pressed="true">桌面</button>
+    <button data-tab="connections" aria-pressed="false">Harness 接入</button>
+    <button data-tab="appearance" aria-pressed="false">桌宠形象</button>
+  </nav>
+  <p id="feedback" role="status" hidden></p>
+  <section data-page="overview">
+    <div class="grid">
+      <article>
+        <h2>桌宠</h2>
+        <div class="switches">
+          <button data-toggle="overlay" role="switch" aria-checked="false">显示桌宠 <i></i></button>
+          <button data-toggle="locked" role="switch" aria-checked="false">锁定桌宠 · 鼠标穿透 <i></i></button>
+          <button data-toggle="notifications" role="switch" aria-checked="false">系统通知 <i></i></button>
+        </div>
+      </article>
+      <article>
+        <h2>正在播放</h2>
+        <strong id="trackTitle">等待歌曲播放</strong>
+        <p id="musicStatus"></p>
+        <div class="switches">
+          <button data-toggle="lyrics" role="switch" aria-checked="false">显示桌面歌词或歌名 <i></i></button>
+          <button data-toggle="online" role="switch" aria-checked="false">向网易云或 LRCLIB 匹配在线歌词 <i></i></button>
+        </div>
+        <p id="lyricStatus"></p>
+        <div class="buttons"><button data-action="importLyrics">导入 LRC</button><button data-action="refreshLyrics">重新匹配</button><button data-action="musicDemo">演示歌词</button></div>
+        <div class="buttons offset" aria-label="本曲歌词同步">
+          <button data-offset="-0.25">延后 0.25 秒</button><button data-action="resetOffset" id="offset" title="重置本曲偏移">0.00 秒</button><button data-offset="0.25">提前 0.25 秒</button>
+        </div>
+      </article>
+    </div>
+    <article class="activity">
+      <div class="article-top"><h2>任务提醒</h2><button data-action="dismiss" id="dismiss" hidden>收起确认提示</button></div>
+      <ol id="events"></ol>
+      <div class="buttons"><button data-action="doneDemo">演示完成</button><button data-action="approvalDemo">演示确认</button></div>
+    </article>
+  </section>
+  <section data-page="connections" hidden>
+    <p id="listener" role="status"></p>
+    <article class="connection"><h2>Codex</h2><p>用户选择提醒自动读取本机 Codex 会话的新事件。回合结束、工具授权使用 Hook。合并 hooks 到用户目录或项目的 <code>.codex/hooks.json</code>，再通过 CLI 的 <code>/hooks</code> 或桌面应用的 Hook 设置审核。</p><button data-setup="Codex">复制 Hook 配置</button></article>
+    <article class="connection"><h2>WorkBuddy</h2><p>回合结束、工具授权和问答提醒。合并 hooks 到当前 WorkBuddy 环境的设置文件。仅支持旧版七种 Hook 的环境请选择兼容配置。企业版文档对应 <code>.codebuddy/settings.json</code>。</p><button data-setup="WorkBuddy">复制 Hook 配置</button> <button data-setup="WorkBuddy Legacy">复制兼容配置</button></article>
+    <article class="connection"><h2>DeepSeek Harness</h2><p>回合结束、工具授权。把 <code>insert</code> 条目合并到 <code>~/.dsh/cordis.patch.yml</code>，或用 <code>dsh web --patch</code> 加载文件。重启运行时后生效。</p><button data-setup="DeepSeek">复制插件配置</button></article>
+    <article class="connection"><h2>其他 Harness</h2><p>通过本机 HTTP 接口推送事件。复制的示例含有本机密钥，请私下保存。</p><button data-setup="自定义">复制事件示例</button></article>
+  </section>
+  <section data-page="appearance" hidden>
+    <article class="appearance">
+      <img data-avatar src="default-pet.png" alt="当前桌宠预览" class="preview">
+      <div><h2>用照片制作桌宠</h2><p>选择图片后，桌宠会保留原图比例。带透明背景的 PNG 可保留角色轮廓。</p>
+        <div class="buttons"><button class="primary" data-action="localAvatar">选择本地图片</button><button data-action="resetAvatar">恢复默认</button></div>
+      </div>
+    </article>
+    <article>
+      <h2>AI 生成贴纸形象</h2>
+      <p>选图后会将参考图片发送给 OpenAI Images API，使用你的 API Key 计费。密钥仅用于当前请求。</p>
+      <label for="apiKey">OpenAI API Key</label>
+      <div class="buttons key"><input type="password" id="apiKey" autocomplete="off" spellcheck="false"><button data-action="generateAvatar" class="primary">选择图片并生成</button></div>
+    </article>
+  </section>
+  <footer class="buttons app-actions">
+    <button data-action="quit">退出 DeskPet</button>
+    <button id="uninstall" data-action="uninstall">卸载 DeskPet…</button>
+  </footer>
+</main>
+</body>
+</html>
