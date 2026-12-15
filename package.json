@@ -1,6 +1,6 @@
 {
   "name": "deskpet",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "桌面任务提醒和同步歌词",
   "author": "DeskPet",
   "main": "app/main.cjs",

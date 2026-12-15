@@ -120,6 +120,12 @@ function setOverlay() {
 
 function showPanel() {
   if (!panel) panel = createWindow(false);
+  if (app.dock && !app.dock.isVisible()) {
+    void app.dock.show().then(() => {
+      if (!panel.isVisible() && !panel.isMinimized()) app.dock.hide();
+    }).catch(() => {});
+  }
+  if (panel.isMinimized()) panel.restore();
   panel.show();
   panel.focus();
 }
@@ -183,7 +189,11 @@ function createWindow(floating) {
     window.once('ready-to-show', setOverlay);
   } else {
     window.on('close', event => {
-      if (!quitting) { event.preventDefault(); window.hide(); }
+      if (!quitting) {
+        event.preventDefault();
+        window.hide();
+        app.dock?.hide();
+      }
     });
   }
   return window;
@@ -441,6 +451,8 @@ async function handleAction(name, data) {
 app.setName('DeskPet');
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
+  app.on('second-instance', () => { if (tray) showPanel(); });
+  app.on('activate', () => { if (panel?.isMinimized()) showPanel(); });
 
   app.whenReady().then(() => {
     if (process.platform === 'win32') app.setAppUserModelId('local.deskpet.desktop');

@@ -56,7 +56,7 @@ async function fetchLyrics(track, signal) {
   if (track.artist) params.set('artist_name', track.artist);
   if (track.album) params.set('album_name', track.album);
   if (track.duration > 0) params.set('duration', Math.round(track.duration));
-  const options = { signal, headers: { 'User-Agent': 'DeskPet/1.0.0' } };
+  const options = { signal, headers: { 'User-Agent': 'DeskPet/1.0.1' } };
   if (track.artist && track.album && track.duration > 0) {
     const exact = await fetch('https://lrclib.net/api/get?' + params, options);
     if (exact.ok) {
